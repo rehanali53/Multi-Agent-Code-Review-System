@@ -1,6 +1,7 @@
-from lanhchain_ollama import ChatOllama
+import os
+from langchain_ollama import ChatOllama
 
 llm = ChatOllama(
-    model = "llama3.1-8b",
+    model = "llama3.1:8b",
     temperature = 0.2
 )

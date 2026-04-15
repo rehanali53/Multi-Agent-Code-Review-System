@@ -1,5 +1,5 @@
 from langchain_core.prompts import ChatPromptTemplate
-from app.model import llm
+from model import llm
 from prompts import SECURITY_PROMPT
 
 security_chain = ChatPromptTemplate.from_template(SECURITY_PROMPT) | llm
@@ -10,5 +10,4 @@ def security_agent(state):
         "code_snippet": state["code_snippet"]
     })
     
-    state["security_review"] = response.content
-    return state
+    return {"security_review": response.content}
